@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noa — Cadeau de Noël</title>
+  <style>
+    :root {
+      --bg: #fff0db;
+      --paper: #fffdf8;
+      --ink: #303047;
+      --accent: #e76f51;
+      --soft: #457b9d;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg), #e0f2fe);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(100%, 680px);
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.1;
+    }
+    .scene {
+      display: block;
+      width: min(100%, 420px);
+      height: auto;
+      margin: 12px auto;
+    }
+    .scene .stroke {
+      stroke: var(--ink);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .theme {
+      margin: 0 0 20px;
+      color: var(--soft);
+      font-weight: 700;
+    }
+    .countdown p { margin: 8px 0; font-size: 1.1rem; }
+    .number {
+      color: var(--accent);
+      font-size: clamp(5rem, 18vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    .reveal { padding: 12px 0; }
+    .reveal p { margin: 10px 0; font-size: 1.25rem; }
+    .reveal h2 { margin: 10px 0; font-size: clamp(1.4rem, 4vw, 2rem); }
+    .joyeux { color: var(--soft); font-weight: 900; }
+    .amount {
+      color: var(--accent);
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+    @keyframes pulse {
+      50% { transform: scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .number { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">🎄 Cadeau de Noël secret</p>
+    <h1>Noa, ton cadeau arrive…</h1>
+    <svg class="scene" viewBox="0 0 420 300" role="img" aria-labelledby="noa-title noa-desc">
+      <title id="noa-title">Noa, basket-ball, animés et permis de conduire</title>
+      <desc id="noa-desc">Dessin simple de Noa avec des cheveux mi-longs bouclés bruns, entouré d’un ballon de basket, d’étincelles d’animé et d’un volant avec un livret de code de la route.</desc>
+      <circle cx="210" cy="150" r="125" fill="#fff0db"/>
+      <circle cx="72" cy="82" r="38" fill="#e76f51" class="stroke"/>
+      <path d="M38 72 Q72 92 106 72 M72 44 V120 M40 92 Q72 72 104 92" fill="none" class="stroke"/>
+      <circle cx="335" cy="215" r="48" fill="none" class="stroke"/>
+      <circle cx="335" cy="215" r="15" fill="#ffd166" class="stroke"/>
+      <path d="M335 167 V200 M290 215 H320 M350 215 H383 M305 185 L325 205 M365 185 L345 205" class="stroke"/>
+      <rect x="45" y="190" width="90" height="60" rx="8" fill="#fff" class="stroke"/>
+      <text x="90" y="228" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#457b9d">CODE</text>
+      <path d="M150 245 Q150 190 205 180 Q260 190 260 245" fill="#457b9d" class="stroke"/>
+      <circle cx="155" cy="105" r="25" fill="#6b4226" class="stroke"/>
+      <circle cx="180" cy="75" r="28" fill="#6b4226" class="stroke"/>
+      <circle cx="220" cy="72" r="29" fill="#6b4226" class="stroke"/>
+      <circle cx="252" cy="100" r="26" fill="#6b4226" class="stroke"/>
+      <circle cx="150" cy="140" r="22" fill="#6b4226" class="stroke"/>
+      <circle cx="255" cy="140" r="22" fill="#6b4226" class="stroke"/>
+      <circle cx="205" cy="125" r="47" fill="#ffdfbd" class="stroke"/>
+      <path d="M160 105 Q175 65 205 72 Q240 65 250 105 Q230 90 205 98 Q180 90 160 105" fill="#6b4226" class="stroke"/>
+      <circle cx="188" cy="125" r="4" fill="#303047"/>
+      <circle cx="222" cy="125" r="4" fill="#303047"/>
+      <path d="M188 145 Q205 158 222 145" fill="none" class="stroke"/>
+      <path d="M350 65 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z M285 55 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#f4a261" class="stroke"/>
+    </svg>
+    <p class="theme">Basket-ball · Animés · Permis et code</p>
+    <section id="countdown" class="countdown" aria-label="Compte à rebours avant la révélation">
+      <p>Un cadeau de Noël est en préparation…</p>
+      <div id="seconds" class="number" role="timer" aria-label="10 secondes">10</div>
+      <p>secondes de suspense</p>
+    </section>
+    <section id="reveal" class="reveal" hidden aria-live="polite" tabindex="-1">
+      <p class="joyeux">Joyeux Noël, Noa !</p>
+      <h2>Tu reçois un virement de</h2>
+      <p class="amount">X €</p>
+      <p>en cadeau de Noël.</p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const countdown = document.getElementById('countdown');
+      const seconds = document.getElementById('seconds');
+      const reveal = document.getElementById('reveal');
+      let remaining = 10;
+      const timer = window.setInterval(() => {
+        remaining -= 1;
+        seconds.textContent = remaining;
+        seconds.setAttribute('aria-label', `${remaining} secondes`);
+        if (remaining === 0) {
+          window.clearInterval(timer);
+          countdown.hidden = true;
+          reveal.hidden = false;
+          reveal.focus();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

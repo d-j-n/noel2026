@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eryne — Cadeau de Noël</title>
+  <style>
+    :root {
+      --bg: #dff5ef;
+      --paper: #fffef9;
+      --ink: #23394d;
+      --accent: #e76f51;
+      --soft: #247ba0;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg), #e8f0fe);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(100%, 680px);
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.1;
+    }
+    .scene {
+      display: block;
+      width: min(100%, 420px);
+      height: auto;
+      margin: 12px auto;
+    }
+    .scene .stroke {
+      stroke: var(--ink);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .theme {
+      margin: 0 0 20px;
+      color: var(--soft);
+      font-weight: 700;
+    }
+    .countdown p { margin: 8px 0; font-size: 1.1rem; }
+    .number {
+      color: var(--accent);
+      font-size: clamp(5rem, 18vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    .reveal { padding: 12px 0; }
+    .reveal p { margin: 10px 0; font-size: 1.25rem; }
+    .reveal h2 { margin: 10px 0; font-size: clamp(1.4rem, 4vw, 2rem); }
+    .joyeux { color: var(--soft); font-weight: 900; }
+    .amount {
+      color: var(--accent);
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+    @keyframes pulse {
+      50% { transform: scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .number { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">🎄 Cadeau de Noël secret</p>
+    <h1>Eryne, ton cadeau arrive…</h1>
+    <svg class="scene" viewBox="0 0 420 300" role="img" aria-labelledby="eryne-title eryne-desc">
+      <title id="eryne-title">Eryne, volley-ball en compétition et administration</title>
+      <desc id="eryne-desc">Dessin simple d’Eryne avec de longs cheveux bruns, entouré d’un ballon de volley et d’un dossier administratif avec des cases cochées.</desc>
+      <circle cx="210" cy="150" r="125" fill="#e0f2fe"/>
+      <circle cx="75" cy="85" r="38" fill="#fff" class="stroke"/>
+      <path d="M42 72 Q75 98 108 72 M58 52 Q75 85 92 118 M42 98 Q75 72 108 98" fill="none" class="stroke"/>
+      <rect x="275" y="155" width="115" height="100" rx="10" fill="#fff" class="stroke"/>
+      <rect x="305" y="145" width="55" height="22" rx="6" fill="#ffd166" class="stroke"/>
+      <path d="M295 185 h75 M295 207 h75 M295 229 h45" class="stroke"/>
+      <path d="M285 185 l5 5 10 -12 M285 207 l5 5 10 -12" fill="none" class="stroke"/>
+      <path d="M125 245 Q125 190 180 180 Q235 190 235 245" fill="#247ba0" class="stroke"/>
+      <path d="M125 100 Q125 50 180 50 Q235 50 235 100 L245 225 L115 225 Z" fill="#6b4226" class="stroke"/>
+      <circle cx="180" cy="125" r="47" fill="#ffdfbd" class="stroke"/>
+      <path d="M133 110 Q140 65 180 72 Q220 65 227 110 Q205 92 180 100 Q155 92 133 110" fill="#6b4226" class="stroke"/>
+      <path d="M133 115 Q120 165 135 220 M227 115 Q240 165 225 220" fill="none" class="stroke"/>
+      <circle cx="163" cy="125" r="4" fill="#23394d"/>
+      <circle cx="197" cy="125" r="4" fill="#23394d"/>
+      <path d="M163 145 Q180 158 197 145" fill="none" class="stroke"/>
+      <path d="M165 190 L180 215 L195 190" fill="#fff" class="stroke"/>
+      <path d="M350 65 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z" fill="#e76f51" class="stroke"/>
+    </svg>
+    <p class="theme">Volley-ball en compétition · Administration</p>
+    <section id="countdown" class="countdown" aria-label="Compte à rebours avant la révélation">
+      <p>Un cadeau de Noël est en préparation…</p>
+      <div id="seconds" class="number" role="timer" aria-label="10 secondes">10</div>
+      <p>secondes de suspense</p>
+    </section>
+    <section id="reveal" class="reveal" hidden aria-live="polite" tabindex="-1">
+      <p class="joyeux">Joyeux Noël, Eryne !</p>
+      <h2>Tu reçois un virement de</h2>
+      <p class="amount">X €</p>
+      <p>en cadeau de Noël.</p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const countdown = document.getElementById('countdown');
+      const seconds = document.getElementById('seconds');
+      const reveal = document.getElementById('reveal');
+      let remaining = 10;
+      const timer = window.setInterval(() => {
+        remaining -= 1;
+        seconds.textContent = remaining;
+        seconds.setAttribute('aria-label', `${remaining} secondes`);
+        if (remaining === 0) {
+          window.clearInterval(timer);
+          countdown.hidden = true;
+          reveal.hidden = false;
+          reveal.focus();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
