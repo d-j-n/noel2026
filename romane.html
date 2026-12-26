@@ -75,6 +75,12 @@
       font-weight: 900;
       line-height: 1;
     }
+    .qrcode {
+      display: block;
+      width: 256px;
+      height: 256px;
+      margin: 16px auto 0;
+    }
     @keyframes pulse {
       50% { transform: scale(1.08); }
     }
@@ -117,7 +123,8 @@
       <p class="joyeux">Joyeux Noël, Romane !</p>
       <h2>Tu reçois une carte cadeau Val&nbsp;d'Europe de</h2>
       <p class="amount">X €</p>
-      <p>en cadeau de Noël.</p>
+      <p>en cadeau de Noël grâce à ce qrcode :</p>
+      <img class="qrcode" src="qrcode-romane.png" alt="QR code pour Romane" width="256" height="256">
     </section>
   </main>
   <script>
